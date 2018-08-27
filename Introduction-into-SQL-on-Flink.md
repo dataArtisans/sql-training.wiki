@@ -1,5 +1,3 @@
-# Introduction into SQL on Flink
-
 * Embed Slideshare slides (TODO Timo)
 * Summary
   * Unified API for Batch and Streaming
