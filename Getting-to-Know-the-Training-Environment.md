@@ -1,8 +1,6 @@
-# Getting to Know the Training Environment
+# Setting Up the Environment
 
-## Setting Up the Environment
-
-## Provided Tables
+# Provided Tables
 
 ```bash
 SHOW TABLES;
@@ -22,7 +20,7 @@ root
  |-- psgCnt: Integer
 ```
 
-## Run a Query
+# Run a Query
 
 To execute a simple query run
 
@@ -45,7 +43,7 @@ rideId                    taxiId                  driverId                   isS
 
 You can leave the result visualization mode by pressing `q`. The mode provides more functionality as shows at the bottom.
 
-## Custom Functions
+# Custom Functions
 
 * SHOW FUNCTIONS
 
@@ -63,7 +61,7 @@ toAreaId
   * `getAreaId(lon: FLOAT, lat: FLOAT): INT`
   * `toCoords(areaId: INT): [lon: FLOAT, lat: FLOAT]`
 
-## Views
+# Views
 
 * CREATE VIEW
 * DROP VIEW
