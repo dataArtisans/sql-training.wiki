@@ -1,0 +1,6 @@
+1. [Introduction into SQL on Flink](Introduction-into-SQL-on-Flink)
+2. [Set Up the Training Environment](Set-up-the-training-environment)
+3. [SQL on Streams](SQL-on-streams)
+4. [Running Queries on Streams](Running-queries-on-streams)
+5. [Internals and Connectors](Internals-and-connectors)
+6. [Writing to external systems](Writing-to-external-systems)
