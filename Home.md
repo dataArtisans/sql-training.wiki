@@ -1,1 +1,2 @@
-Welcome to the sql-training wiki!
+# Welcome to the Apache Flink® SQL Training
+
