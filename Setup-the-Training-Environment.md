@@ -1,12 +1,10 @@
-# Setup the Training Environment
-
 The Apache Flink SQL Training is based on the Flink's SQL CLI client, an interactive client to submit SQL queries to Flink and visualize the results. The training assumes basic knowledge of SQL. You will not need to write Java or Scala code or use an IDE. 
 
 The training environment is set up using Docker Compose.
 
 Hence, you need to have Docker installed on your machine. 
 
-## The Docker Compose Setup
+# The Docker Compose Setup
 
 The Docker Compose setup which consists of multiple Docker containers that run different services: 
 
@@ -20,11 +18,11 @@ Except for the Flink SQL client container, all containers are started from image
 
 The Flink SQL client image needs to be manually built.
 
-### Building the Flink SQL CLI client Docker image
+## Building the Flink SQL CLI client Docker image
 
 **TODO**
 
-## Starting the Training Environment
+# Starting the Training Environment
 
 Start the training environment.
 
@@ -36,7 +34,7 @@ This command brings up all containers of the Docker Compose configuration in det
 
 When running the command for the first time, it might take a couple of minutes to download all required Docker images. Once the images are downloaded, the environment starts in a few seconds.
 
-## Entering the SQL CLI client
+# Entering the SQL CLI client
 
 Enter the SQL CLI client:
 
@@ -94,7 +92,7 @@ You should see the welcome screen of the CLI client.
 
 You can leave the client by pressing `CTRL-C` or typing `quit` or `exit`.
 
-## Running a Simple Query
+# Running a Simple Query
 
 You can list the available tables of the CLI client by running
 
@@ -141,7 +139,7 @@ rideId                    taxiId                  driverId                   isS
 
 You can leave the result visualization mode by pressing `q`. The mode provides more functionality as shows at the bottom.
 
-## Shutting Down the Training Environment
+# Shutting Down the Training Environment
 
 The training environment is shut down by leaving the CLI client (type `quit` and hit `ENTER`) and executing
 
