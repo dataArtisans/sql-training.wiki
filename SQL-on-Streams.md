@@ -1,5 +1,3 @@
-# SQL on Streams
-
 * Embed SlideShare
 * Summary
   * Tables, Streams, and Materialized Views
