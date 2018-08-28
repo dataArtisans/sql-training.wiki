@@ -1,3 +1,4 @@
+[Welcome](home) 
 1. [Introduction into SQL on Flink](Introduction-into-SQL-on-Flink)
 2. [Set Up the Training Environment](Set-up-the-training-environment)
 3. [SQL on Streams](SQL-on-streams)
