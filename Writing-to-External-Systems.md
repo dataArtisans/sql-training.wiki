@@ -11,4 +11,12 @@ root
  |-- cnt: Long
 ```
 
-[Reference Solution]()
+## Read from Kafka Sink Topic
+
+```bash
+docker-compose exec sql-client /opt/kafka-client/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic TaxiRides --from-beginning
+```
+
+## Reference Solution
+
+[QUERY]()
