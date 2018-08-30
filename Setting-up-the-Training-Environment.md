@@ -128,11 +128,14 @@ rideId                    taxiId                  driverId                   isS
   9008                2013006964                2013006960                      true                -74.004845                 40.718998     2013-01-01 00:23:00.0                         1
 ```
 
-You can leave the result visualization mode by pressing `q`. The mode provides more functionality as shows at the bottom.
+Flink's web UI lists the running query at [http://localhost:8081](http://localhost:8081).
+
+To leave the result visualization mode and terminate the query hit `q`.
 
 # Shutting Down the Training Environment
 
-You can leave the SQL CLI client by pressing `CTRL-C` or typing `quit` or `exit`.
+You can leave the SQL CLI client by typing `quit` or `exit`.
+
 The training environment is shut down by running
 
 ```bash
