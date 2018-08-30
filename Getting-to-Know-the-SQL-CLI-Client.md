@@ -1,17 +1,14 @@
-# Tables
 
-You can list the available tables of the CLI client by running
+# Provided Tables
 
 ```bash
-Flink SQL> SHOW TABLES;
+SHOW TABLES;
 AreaCnts_sink
 TaxiRides
 TenMinPsgCnts_sink
 ```
 
-The training setup features a built-in streaming table `TaxiRides`.
-
-To inspect the schema of the table run
+## Source Table
 
 ```bash
 Flink SQL> DESCRIBE TaxiRides;
@@ -24,10 +21,62 @@ root
  |-- lat: Float
  |-- rowTime: TimeIndicatorTypeInfo(rowtime)
  |-- psgCnt: Integer
-`````
+```
 
-# Functions
+## Sink Tables
+
+* AreaCnts_sink
+* TenMinPsgCnts_sink
+
+# Run a Query
+
+To execute a simple query run
+
+```bash
+SELECT * FROM TaxiRides;
+```
+
+The CLI client will enter the result visualization mode and display the results.
+
+```bash
+rideId                    taxiId                  driverId                   isStart                       lon                       lat                   rowTime                    psgCnt
+  9002                2013005566                2013005563                      true                 -73.97846                 40.734467     2013-01-01 00:23:00.0                         5
+  9003                2013003795                2013003792                      true                   -73.974                 40.791603     2013-01-01 00:23:00.0                         3
+  9004                2013000895                2013000892                      true                 -73.95546                 40.779606     2013-01-01 00:23:00.0                         1
+  9005                2013002232                2013002229                      true                 -73.93547                 40.815697     2013-01-01 00:23:00.0                         1
+  9006                2013002618                2013002615                      true                       0.0                       0.0     2013-01-01 00:23:00.0                         1
+  9007                2013006963                2013006959                      true                -73.973404                  40.76393     2013-01-01 00:23:00.0                         1
+  9008                2013006964                2013006960                      true                -74.004845                 40.718998     2013-01-01 00:23:00.0                         1
+```
+
+You can leave the result visualization mode by pressing `q`. The mode provides more functionality as shows at the bottom.
+
+# Custom Functions
+
+* SHOW FUNCTIONS
+
+```bash
+Flink SQL> SHOW FUNCTIONS
+timeDiff
+toCoords
+isInNYC
+toAreaId
+```
+
+* Built-in functions
+  * `timeDiff(t1: TIMESTAMP, t2: TIMESTAMP): BIGINT`
+  * `isInNYC(lon: FLOAT, lat: FLOAT): BOOLEAN`
+  * `getAreaId(lon: FLOAT, lat: FLOAT): INT`
+  * `toCoords(areaId: INT): [lon: FLOAT, lat: FLOAT]`
 
 # Views
 
+* CREATE VIEW
+* DROP VIEW
+
+# Exercises
+
+* Create a VIEW for all ride events that happened in New York City.
+
+* Create a VIEW and enrich all ride events with their area id.
 
