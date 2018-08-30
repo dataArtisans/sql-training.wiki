@@ -1,4 +1,4 @@
-* [Welcome](home) 
+[Welcome](home) 
 * [Setting up the Training Environment](Setting-up-the-Training-Environment)
 ----
 Lessons
