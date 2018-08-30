@@ -9,3 +9,7 @@ The training is based on Flink's SQL CLI client, an interactive client to submit
 ## Requirements
 
 * A Linux, MacOS, or Windows machine with [Docker](https://www.docker.com) installed.
+
+## Setup
+
+Follow the [instructions](Setting-up-the-Training-Environment) to setup the training environment on your machine.
