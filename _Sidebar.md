@@ -1,5 +1,4 @@
-[Welcome](home) 
-
+* [Welcome](home) 
 * [Setting up the Training Environment](Setting-up-the-Training-Environment)
 ----
 1. [Introduction into SQL on Flink](Introduction-into-SQL-on-Flink)
