@@ -1,6 +1,7 @@
 * [Welcome](home) 
 * [Setting up the Training Environment](Setting-up-the-Training-Environment)
 ----
+Lessons
 1. [Introduction into SQL on Flink](Introduction-into-SQL-on-Flink)
 2. [Getting to Know the SQL CLI Client]
 3. [SQL on Streams](SQL-on-streams)
