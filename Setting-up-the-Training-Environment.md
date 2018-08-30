@@ -1,42 +1,59 @@
 The Apache Flink SQL Training is based on the Flink's SQL CLI client, an interactive client to submit SQL queries to Flink and visualize the results. The training assumes basic knowledge of SQL. You will not need to write Java or Scala code or use an IDE. 
 
-The training environment is set up using Docker Compose.
-
-Hence, you need to have Docker installed on your machine. 
-
-# The Docker Compose Setup
-
-The Docker Compose setup which consists of multiple Docker containers that run different services: 
+The training environment is set up using Docker Compose. The Docker Compose setup consists of multiple Docker containers that run different services: 
 
 * a Flink SQL client container to submit queries and visualize their results,
 * a Flink master and a Flink worker container to execute queries,
-* an Apache Kafka node to produce input streams and consume result streams,
-* an Apache Zookeeper node ,which is required by Kafka, and
-* an ElasticSearch node to maintain an external materialized table.
+* an Apache Kafka container to produce input streams and consume result streams,
+* an Apache Zookeeper container (required by Kafka), and
+* an ElasticSearch container to maintain an external materialized table.
 
-Except for the Flink SQL client container, all containers are started from images that are publicly available on Docker Hub. 
+All containers are started from images that are publicly available on Docker Hub.
 
-The Flink SQL client image needs to be manually built.
+# Requirements
 
-## Building the Flink SQL CLI client Docker image
+* **You need to have [Docker](https://www.docker.com) installed on your machine.**
 
-**TODO**
+Docker is available for Linux, MacOS, and Windows.
+
+# Getting the Docker Compose Configuration
+
+Docker Compose environments are configured with a YAML file. The default path of the file is `docker-compose.yml`.
+
+Get the configuration file for the training environment by cloning our Git repository
+
+```
+git clone https://github.com/dataartisans/sql-training
+```
+
+or downloading the [configuration file](https://raw.githubusercontent.com/dataArtisans/sql-training/master/docker-compose.yml) directly.
 
 # Starting the Training Environment
 
-Start the training environment.
+Open a terminal (Windows users can use `cmd`), enter the directory that contains the `docker-compose.yml` file, and start the training environment.
+
+* **Linux & MacOS** 
 
 ```bash
 docker-compose up -d
 ```
 
-This command brings up all containers of the Docker Compose configuration in detached mode.
+* **Windows**
 
-When running the command for the first time, it might take a couple of minutes to download all required Docker images. Once the images are downloaded, the environment starts in a few seconds.
+```
+set COMPOSE_CONVERT_WINDOWS_PATHS=1
+docker-compose up -d
+```
+
+The `docker-compose` command starts all containers of the Docker Compose configuration in detached mode.
+
+**Note:** When you run the command for the first time, it will take a couple of minutes to download all required Docker images. We will prepare USB drives with all images, in case you need to setup the environment during the on-site training. Once the images are downloaded, the environment starts in a few seconds.
+
+You can check if the environment run, by accessing Flink's web UI at [http://localhost:8081](http://localhost:8081).
 
 # Entering the SQL CLI client
 
-Enter the SQL CLI client:
+To enter the SQL CLI client run:
 
 ```bash
 docker-compose exec sql-client ./sql-client.sh
@@ -90,8 +107,6 @@ You should see the welcome screen of the CLI client.
         Welcome! Enter HELP to list all available commands. QUIT to exit.
 ```
 
-You can leave the client by pressing `CTRL-C` or typing `quit` or `exit`.
-
 # Running a Simple Query
 
 You can list the available tables of the CLI client by running
@@ -141,7 +156,8 @@ You can leave the result visualization mode by pressing `q`. The mode provides m
 
 # Shutting Down the Training Environment
 
-The training environment is shut down by leaving the CLI client (type `quit` and hit `ENTER`) and executing
+You can leave the SQL CLI client by pressing `CTRL-C` or typing `quit` or `exit`.
+The training environment is shut down by running
 
 ```bash
 docker-compose down
