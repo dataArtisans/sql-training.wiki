@@ -16,7 +16,7 @@ root
 Start script to read from the Kafka sink topic.
 
 ```bash
-docker-compose exec sql-client /opt/kafka-client/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic TaxiRides --from-beginning
+docker-compose exec sql-client /opt/kafka-client/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic TenMinPsgCnts --from-beginning
 ```
 
 ## Reference Solution
