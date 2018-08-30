@@ -1,11 +1,14 @@
-# Setting Up the Environment
 
 # Provided Tables
 
 ```bash
 SHOW TABLES;
+AreaCnts_sink
 TaxiRides
+TenMinPsgCnts_sink
 ```
+
+## Source Table
 
 ```bash
 Flink SQL> DESCRIBE TaxiRides;
@@ -19,6 +22,11 @@ root
  |-- rowTime: TimeIndicatorTypeInfo(rowtime)
  |-- psgCnt: Integer
 ```
+
+## Sink Tables
+
+* AreaCnts_sink
+* TenMinPsgCnts_sink
 
 # Run a Query
 
@@ -65,4 +73,10 @@ toAreaId
 
 * CREATE VIEW
 * DROP VIEW
+
+# Exercises
+
+* Create a VIEW for all ride events that happened in New York City.
+
+* Create a VIEW and enrich all ride events with their area id.
 
