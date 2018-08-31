@@ -90,7 +90,7 @@ In order to lean more about the two result visualization modes of the SQL Client
 
 In order to explore the data stored in Kafka, execute a simple query:
 
-```bash
+```sql
 SELECT * FROM TaxiRides;
 ```
 
@@ -127,7 +127,7 @@ Describe functions:
 
 * `isInNYC(lon: FLOAT, lat: FLOAT): BOOLEAN`: Checks if a location is within the NYC area.
 
-* `getAreaId(lon: FLOAT, lat: FLOAT): INT`: Maps a location (longitude, latitude) to a area id that refers to a cell of approximately 100x100 meters size.
+* `toAreaId(lon: FLOAT, lat: FLOAT): INT`: Maps a location (longitude, latitude) to a area id that refers to a cell of approximately 100x100 meters size.
 
 * `toCoords(areaId: INT): [lon: FLOAT, lat: FLOAT]`: Reverse method of `getAreaId` to compute the longitude and latitude of the center of a grid cell.
 
@@ -137,11 +137,11 @@ Views allow to define virtual tables from SQL queries. The view definition is pa
 
 Views can be created within a CLI session using the `CREATE VIEW` statement:
 
-`CREATE VIEW MyNewView AS SELECT MyField2 FROM MyTableSource`
+`CREATE VIEW MyNewView AS SELECT MyField2 FROM MyTableSource;`
 
 Views created within a CLI session can also be removed again using the `DROP VIEW` statement:
 
-`DROP VIEW MyNewView`
+`DROP VIEW MyNewView;`
 
 # Exercises
 
@@ -161,15 +161,15 @@ The output should look similar to:
 <summary>Press here to see the solution</summary>
 
 ```sql
-SELECT DISTINCT isStart, rowTime FROM TaxiRides WHERE rideId=74903
+SELECT DISTINCT isStart, rowTime FROM TaxiRides WHERE rideId=74903;
 ```
 
 The query filters by the ride id. Since the data seems not to be normalized, we remove duplicates.
 </details>
 
-## Output the Events of all Rides that
+## Clean the Stream
 
-The task of the "Taxi Ride Cleansing" exercise is to cleanse a stream of TaxiRide events by removing events that do not start or end in New York City.
+The task of this exercise is to cleanse a stream of TaxiRide events by removing events that do not start or end in New York City.
 
 The output should look similar to:
 
@@ -186,15 +186,64 @@ The output should look similar to:
                          9                2013000009                2013000009                      true                 -73.99988                 40.743343     2013-01-01 00:00:
                         10                2013000010                2013000010                      true                -73.989845                  40.75804     2013-01-01 00:00:
                         11                2013000011                2013000011                      true                -73.870834                  40.77377     2013-01-01 00:00:
-
+...
 ```
 
-The solution can be found here: SELECT * FROM TaxiRides WHERE isInNYC(lon, lat)
+<details>
+<summary>Press here to see the solution</summary>
 
-* Simple SELECT FROM WHERE query
-  * without UDF
-  * with UDF
+```sql
+SELECT * FROM TaxiRides WHERE isInNYC(lon, lat);
+```
 
-* Create a VIEW for all ride events that happened in New York City.
+The query filters by using the UDF `isInNYC`.
+</details>
 
-* Create a VIEW and enrich all ride events with their area id.
+## Create NYC Rides View
+
+Create a view `nyc_view` for all ride events that happened in New York City.
+
+The output of `SELECT * FROM nyc_view` should be equal to the output of the previous exercise.
+
+<details>
+<summary>Press here to see the solution</summary>
+
+```sql
+CREATE VIEW nyc_view AS SELECT * FROM TaxiRides WHERE isInNYC(lon, lat);
+```
+
+The statement creates a view from the query of the previous exercise.
+</details>
+
+## Create NYC Areas View
+
+Create a view `nyc_area_view` and enrich all ride events with their area id.
+
+The output of `SELECT * FROM nyc_area_view` should look similar to:
+
+```
+                    rideId                    taxiId                  driverId                   isStart                    areaId                   rowTime                    ps
+                         1                2013000001                2013000001                      true                     47792     2013-01-01 00:00:00.0
+                         2                2013000002                2013000002                      true                     44301     2013-01-01 00:00:00.0
+                         3                2013000003                2013000003                      true                     54043     2013-01-01 00:00:00.0
+                         4                2013000004                2013000004                      true                     46298     2013-01-01 00:00:00.0
+                         5                2013000005                2013000005                      true                     52535     2013-01-01 00:00:00.0
+                         6                2013000006                2013000006                      true                     45881     2013-01-01 00:00:00.0
+                         7                2013000007                2013000007                      true                     51780     2013-01-01 00:00:00.0
+                         8                2013000008                2013000008                      true                     43567     2013-01-01 00:00:00.0
+                         9                2013000009                2013000009                      true                     51285     2013-01-01 00:00:00.0
+                        10                2013000010                2013000010                      true                     48292     2013-01-01 00:00:00.0
+...
+```
+
+<details>
+<summary>Press here to see the solution</summary>
+
+```sql
+CREATE VIEW nyc_area_view AS
+SELECT rideId, taxiId, driverId, isStart, toAreaId(lon, lat) AS areaId, rowTime, psgCnt
+FROM nyc_view;
+```
+
+The statement creates a view using the view from the previous exercise. The UDF converts the coordinates to area ids.
+</details>
