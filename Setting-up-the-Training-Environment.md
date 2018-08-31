@@ -150,3 +150,9 @@ The training environment is shut down by running
 ```bash
 docker-compose down
 ```
+
+# Troubleshooting
+
+If the training environment becomes unresponsive, restart the Docker engine, and to provide more resources to Docker. 
+
+We have made good experiences with running Docker at 4 GB memory and 3-4 CPU cores.
