@@ -30,9 +30,19 @@ or downloading the [configuration file](https://raw.githubusercontent.com/dataAr
 
 # Starting the Training Environment
 
-Open a terminal (Windows users can use `cmd`), enter the directory that contains the `docker-compose.yml` file, and start the training environment.
+To run the training environment, all required Docker images need to be present in the local image store. Docker will automatically check for missing images and download them from [Docker Hub](http://hub.docker.com). It will take a couple of minutes to download all required images (approx. 2.3 GB) when you run the command for the first time. Once the images are available, the environment starts in a few seconds.
 
-* **Linux & MacOS** 
+----
+**Note:** If you attend an on-site training, we distribute USB drives that contain all Docker images to avoid stressing the conference WiFi. Once you plugged the USB drive in, run the following command to load all Docker images into your local image store.
+
+```
+docker load -i <PATH-TO-USB-DRIVE>/sql-training/docker-images.tar
+```
+----
+
+In order to start the training environment, open a terminal (Windows users can use `cmd`), enter the directory that contains the `docker-compose.yml` file, and run the following command(s).
+
+* **Linux & MacOS**
 
 ```bash
 docker-compose up -d
@@ -45,10 +55,9 @@ set COMPOSE_CONVERT_WINDOWS_PATHS=1
 docker-compose up -d
 ```
 
+----
+
 The `docker-compose` command starts all containers of the Docker Compose configuration in detached mode.
-
-**Note:** When you run the command for the first time, it will take a couple of minutes to download all required Docker images. We will prepare USB drives with all images, in case you need to setup the environment during the on-site training. Once the images are downloaded, the environment starts in a few seconds.
-
 You can check if the environment run, by accessing Flink's web UI at [http://localhost:8081](http://localhost:8081).
 
 # Entering the SQL CLI client
