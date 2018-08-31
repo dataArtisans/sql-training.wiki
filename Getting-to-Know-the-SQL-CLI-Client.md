@@ -1,5 +1,14 @@
+In this session you will learn to how to use the Flink SQL CLI client and get to know the training environment.
+
+# Basics
+
+The SQL CLI client is configured with an environment configuration file that specifies existing (source and sink) tables and user-defined functions. At the current state, tables or functions can only be registered by adding them to the environment file. For this training, we use a fixed environment file and will not change it.
+
+In the following, we show how to use the CLI client and present the tables and functions of the training environment.
 
 # Provided Tables
+
+List tables.
 
 ```bash
 SHOW TABLES;
@@ -9,6 +18,10 @@ TenMinPsgCnts_sink
 ```
 
 ## Source Table
+
+### TaxiRides
+
+Describe the schema and the data.
 
 ```bash
 Flink SQL> DESCRIBE TaxiRides;
@@ -25,8 +38,11 @@ root
 
 ## Sink Tables
 
-* AreaCnts_sink
-* TenMinPsgCnts_sink
+Sink table cannot be used in the `FROM` clause of a SQL query.
+
+### AreaCnts_sink
+
+### TenMinPsgCnts_sink
 
 # Run a Query
 
@@ -51,9 +67,9 @@ rideId                    taxiId                  driverId                   isS
 
 You can leave the result visualization mode by pressing `q`. The mode provides more functionality as shows at the bottom.
 
-# Custom Functions
+Mention the `changelog` mode or leave it out?
 
-* SHOW FUNCTIONS
+# Custom Functions
 
 ```bash
 Flink SQL> SHOW FUNCTIONS
@@ -63,20 +79,28 @@ isInNYC
 toAreaId
 ```
 
-* Built-in functions
-  * `timeDiff(t1: TIMESTAMP, t2: TIMESTAMP): BIGINT`
-  * `isInNYC(lon: FLOAT, lat: FLOAT): BOOLEAN`
-  * `getAreaId(lon: FLOAT, lat: FLOAT): INT`
-  * `toCoords(areaId: INT): [lon: FLOAT, lat: FLOAT]`
+Describe functions:
+
+* `timeDiff(t1: TIMESTAMP, t2: TIMESTAMP): BIGINT`
+
+* `isInNYC(lon: FLOAT, lat: FLOAT): BOOLEAN`
+
+* `getAreaId(lon: FLOAT, lat: FLOAT): INT`
+
+* `toCoords(areaId: INT): [lon: FLOAT, lat: FLOAT]`
 
 # Views
 
-* CREATE VIEW
-* DROP VIEW
+## CREATE VIEW
+
+## DROP VIEW
 
 # Exercises
+
+* Simple SELECT FROM WHERE query
+  * without UDF
+  * with UDF
 
 * Create a VIEW for all ride events that happened in New York City.
 
 * Create a VIEW and enrich all ride events with their area id.
-
