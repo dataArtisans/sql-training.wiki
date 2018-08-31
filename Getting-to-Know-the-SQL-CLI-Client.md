@@ -123,19 +123,25 @@ toAreaId
 
 Describe functions:
 
-* `timeDiff(t1: TIMESTAMP, t2: TIMESTAMP): BIGINT`
+* `timeDiff(t1: TIMESTAMP, t2: TIMESTAMP): BIGINT`: Converts two timestamps into UTC, subtracts `t1 - t2` and returns the time difference in milliseconds.
 
-* `isInNYC(lon: FLOAT, lat: FLOAT): BOOLEAN`
+* `isInNYC(lon: FLOAT, lat: FLOAT): BOOLEAN`: Checks if a location is within the NYC area.
 
-* `getAreaId(lon: FLOAT, lat: FLOAT): INT`
+* `getAreaId(lon: FLOAT, lat: FLOAT): INT`: Maps a location (longitude, latitude) to a area id that refers to a cell of approximately 100x100 meters size.
 
-* `toCoords(areaId: INT): [lon: FLOAT, lat: FLOAT]`
+* `toCoords(areaId: INT): [lon: FLOAT, lat: FLOAT]`: Reverse method of `getAreaId` to compute the longitude and latitude of the center of a grid cell.
 
 # Views
 
-## CREATE VIEW
+Views allow to define virtual tables from SQL queries. The view definition is parsed and validated immediately. However, the actual execution happens when the view is accessed during the submission of a general INSERT INTO or SELECT statement.
 
-## DROP VIEW
+Views can be created within a CLI session using the `CREATE VIEW` statement:
+
+`CREATE VIEW MyNewView AS SELECT MyField2 FROM MyTableSource`
+
+Views created within a CLI session can also be removed again using the `DROP VIEW` statement:
+
+`DROP VIEW MyNewView`
 
 # Exercises
 
