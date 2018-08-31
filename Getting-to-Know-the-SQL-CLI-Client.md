@@ -111,9 +111,9 @@ You can check the state of the sink index by accessing Elasticsearch's REST API:
 
 In order to lean more about the two result visualization modes of the SQL Client and to verify your setup, please follow the steps in the [SQL Client beginner section](https://ci.apache.org/projects/flink/flink-docs-stable/dev/table/sqlClient.html#running-sql-queries). These queries show the result modes without using any external data sources or sinks.
 
-# Explore your Data Source
+# Explore the Training Data
 
-In order to explore the data stored in Kafka, execute a simple query:
+In order to explore the data of the `TaxiRides` table, execute a simple query:
 
 ```sql
 SELECT * FROM TaxiRides;
@@ -132,11 +132,13 @@ rideId                    taxiId                  driverId                   isS
   9008                2013006964                2013006960                      true                -74.004845                 40.718998     2013-01-01 00:23:00.0                         1
 ```
 
-You can leave the result visualization mode by pressing `q`. The mode provides more functionality as shown at the bottom.
+You can leave the result visualization mode by pressing `q`. The mode provides more functionality, such as skipping through pages or in/decreasing the update rate, as shown at the bottom.
 
 # Custom Functions
 
-Our environment is shipped with a set of specialized functions for the training data. In order to list all user-defined functions use the `SHOW FUNCTIONS` statement: 
+The training environment includes a set of user-defined functions for the training data. 
+
+In order to list all user-defined functions use the `SHOW FUNCTIONS` statement: 
 
 ```bash
 Flink SQL> SHOW FUNCTIONS
@@ -146,55 +148,55 @@ isInNYC
 toAreaId
 ```
 
-Describe functions:
+The functions are defined as follows:
 
 * `timeDiff(t1: TIMESTAMP, t2: TIMESTAMP): BIGINT`: Converts two timestamps into UTC, subtracts `t1 - t2` and returns the time difference in milliseconds.
 
 * `isInNYC(lon: FLOAT, lat: FLOAT): BOOLEAN`: Checks if a location is within the NYC area.
 
-* `toAreaId(lon: FLOAT, lat: FLOAT): INT`: Maps a location (longitude, latitude) to a area id that refers to a cell of approximately 100x100 meters size.
+* `toAreaId(lon: FLOAT, lat: FLOAT): INT`: Maps a location (longitude, latitude) to an area id that represents a cell of approximately 100x100 meters size.
 
-* `toCoords(areaId: INT): [lon: FLOAT, lat: FLOAT]`: Reverse method of `getAreaId` to compute the longitude and latitude of the center of a grid cell.
+* `toCoords(areaId: INT): [lon: FLOAT, lat: FLOAT]`: Reverse method of `getAreaId` to compute the longitude and latitude of the center of an area cell.
 
 # Views
 
-Views allow to define virtual tables from SQL queries. The view definition is parsed and validated immediately. However, the actual execution happens when the view is accessed during the submission of a general INSERT INTO or SELECT statement.
+Views allow to define virtual tables from SQL queries. The view definition is parsed and syntactically validated immediately. However, the view is executed when it is referenced by a `SELECT` or `INSERT INTO` statement that is executed.
 
 Views can be created within a CLI session using the `CREATE VIEW` statement:
 
 `CREATE VIEW MyNewView AS SELECT MyField2 FROM MyTableSource;`
 
-Views created within a CLI session can also be removed again using the `DROP VIEW` statement:
+Views created within a CLI session can be removed again using the `DROP VIEW` statement:
 
 `DROP VIEW MyNewView;`
 
 # Exercises
 
-## Particular Ride
+## Find a Particular Ride
 
-Write a query that outputs the start and end event of ride `74903`.
+Write a query that outputs the start and end event of ride `123`.
 
 The output should look similar to:
 
 ```
                    isStart                   rowTime
-                      true     2013-01-01 02:28:05.0
-                     false     2013-01-01 02:41:29.0
+                      true     2013-01-01 00:01:00.0
+                     false     2013-01-01 00:07:00.0
 ```
 
 <details>
-<summary>Press here to see the solution</summary>
+<summary>Click to see the solution.</summary>
 
 ```sql
-SELECT DISTINCT isStart, rowTime FROM TaxiRides WHERE rideId=74903;
+SELECT isStart, rowTime FROM TaxiRides WHERE rideId=123;
 ```
 
-The query filters by the ride id. Since the data seems not to be normalized, we remove duplicates.
+The query filters by the ride id.
 </details>
 
-## Clean the Stream
+## Cleanse the Rides
 
-The task of this exercise is to cleanse a stream of TaxiRide events by removing events that do not start or end in New York City.
+The task of this exercise is to cleanse a stream of `TaxiRide` events by removing events that do not start or end in New York City.
 
 The output should look similar to:
 
@@ -215,7 +217,7 @@ The output should look similar to:
 ```
 
 <details>
-<summary>Press here to see the solution</summary>
+<summary>Click to see the solution.</summary>
 
 ```sql
 SELECT * FROM TaxiRides WHERE isInNYC(lon, lat);
@@ -231,7 +233,7 @@ Create a view `nyc_view` for all ride events that happened in New York City.
 The output of `SELECT * FROM nyc_view` should be equal to the output of the previous exercise.
 
 <details>
-<summary>Press here to see the solution</summary>
+<summary>Click to see the solution.</summary>
 
 ```sql
 CREATE VIEW nyc_view AS SELECT * FROM TaxiRides WHERE isInNYC(lon, lat);
@@ -262,7 +264,7 @@ The output of `SELECT * FROM nyc_area_view` should look similar to:
 ```
 
 <details>
-<summary>Press here to see the solution</summary>
+<summary>Click to see the solution.</summary>
 
 ```sql
 CREATE VIEW nyc_area_view AS
