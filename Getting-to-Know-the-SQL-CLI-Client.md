@@ -160,7 +160,9 @@ The output should look similar to:
 <details>
 <summary>Press here to see the solution</summary>
 
-`SELECT DISTINCT isStart, rowTime FROM TaxiRides WHERE rideId=74903`
+```sql
+SELECT DISTINCT isStart, rowTime FROM TaxiRides WHERE rideId=74903
+```
 
 The query filters by the ride id. Since the data seems not to be normalized, we remove duplicates.
 </details>
