@@ -2,7 +2,7 @@ In this session you will learn to how to use the Flink SQL CLI client and get to
 
 # Basics
 
-The SQL CLI client is configured with an environment configuration file that specifies existing (source and sink) tables and user-defined functions. At the current state, tables or functions can only be registered by adding them to the environment file. For this training, we use a fixed environment file and will not change it.
+The SQL CLI client is configured with an environment configuration file that specifies existing (source and sink) tables and user-defined functions. At the current state, tables or functions can only be registered by adding them to the environment file. For this training, we use a fixed environment file and will not change it. That means, you will not be able to add or remove tables or functions.
 
 In the following, we show how to use the CLI client and present the tables and functions of the training environment.
 
@@ -19,11 +19,15 @@ TenMinPsgCnts_sink
 
 ## Source Tables
 
-Source tables cannot be used as the target of an `INSERT INTO` clause in a SQL query.
+Source tables *can* be used in the `FROM` clause of a SQL query. 
+
+They *cannot* be used as the target of an `INSERT INTO` clause in a SQL query.
 
 ### TaxiRides
 
-The `TaxiRides` table represents an external _append source_ that is the main data source in our training. It reads JSON data stored in Apache Kafka using the topic `TaxiRides`. You can get information about its schema using the `DESCRIBE` statement.
+The `TaxiRides` table is the only source table of the training environment. We will write all queries against this table. The `TaxiRides` table contains information about taxi rides that took place in New York City in the beginning of 2013. Each ride is represented by two records, a start ride records and an end ride record.
+
+You can get information about the schema of `TaxiRides` using the `DESCRIBE` statement.
 
 ```bash
 Flink SQL> DESCRIBE TaxiRides;
@@ -51,26 +55,19 @@ rowTime     // time of pick-up or drop-off event
 psgCnt      // number of passengers on the ride
 ```
 
+`TaxiRides` is an external table stored in an Apache Kafka topic. The Kafka records are encoded in JSON. Each record that is produced into the topic is appended to the `TaxiRides` table. 
+
+**Note**: The complete `TaxiRides` table are not immediately available when the training environment is started. Its records are continuously ingested into the Kafka topic. The ingestion starts when the training environment is started (`docker-compose up -d`) and runs at 10x fast-forward speed, i.e., it takes 1 minute to ingest 10 minutes of data (based on the `rowTime` timestamp of the records).
+
 ## Sink Tables
 
-Sink tables cannot be used in the `FROM` clause of a SQL query.
+Sink tables *can* be used as the target of an `INSERT INTO` clause in a SQL query.
 
-### AreaCnts_sink
-
-The `AreaCnts_sink` table represents an external _upsert sink_ that writes to Elasticsearch using the index `area-cnts`.
-
-It consists of an area identifier and count:
-
-```bash
-Flink SQL> DESCRIBE AreaCnts_sink;
-root
- |-- areaId: Integer
- |-- cnt: Long
-```
+They *cannot* be used in the `FROM` clause of a SQL query. 
 
 ### TenMinPsgCnts_sink
 
-The `TenMinPsgCnts_sink` table represents an external _append sink_ that writes to Apache Kafka using the topic `TenMinPsgCnts`.
+The `TenMinPsgCnts_sink` table represents an external _append sink_ that writes to the Apache Kafka topic `TenMinPsgCnts`.
 
 It consists of a start time, end time, and count:
 
@@ -81,6 +78,34 @@ root
  |-- cntEnd: Timestamp
  |-- cnt: Long
 ```
+
+You can monitor the Kafka topic of the `TenMinsPsgCnts` table by running the following command in the folder that contains the `docker-compose.yml` file:
+
+```
+docker-compose exec sql-client /opt/kafka-client/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic TenMinPsgCnts --from-beginning
+```
+
+### AreaCnts_sink
+
+The `AreaCnts_sink` table represents an external _upsert sink_ that writes to the Elasticsearch index `area-cnts`.
+
+It consists of an area identifier and count:
+
+```bash
+Flink SQL> DESCRIBE AreaCnts_sink;
+root
+ |-- areaId: Integer
+ |-- cnt: Long
+```
+
+You can check the state of the sink index by accessing Elasticsearch's REST API:
+
+* Show available indicies: [ttp://localhost:9200/_cat/indices?v](http://localhost:9200/_cat/indices?v) 
+* Show details of the `area-cnts` index: [http://localhost:9200/area-cnt](http://localhost:9200/area-cnt)
+* Show stats of the `area-cnts` index: [http://localhost:9200/area-cnt/_stats](http://localhost:9200/area-cnt/_stats)
+* Peeking into the `area-cnts` index: [http://localhost:9200/area-cnt/_search](http://localhost:9200/area-cnt/_search)
+
+**Note**: The `area-cnts` index is automatically created when the first query writes to it.
 
 # Say "Hello" to the World
 
