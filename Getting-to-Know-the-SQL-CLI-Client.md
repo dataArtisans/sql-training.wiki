@@ -82,9 +82,13 @@ root
  |-- cnt: Long
 ```
 
-# Run a Query
+# Say "Hello" to the World
 
-To execute a simple query run
+In order to lean more about the two result visualization modes of the SQL Client and to verify your setup, please follow the steps in the [SQL Client beginner section](https://ci.apache.org/projects/flink/flink-docs-stable/dev/table/sqlClient.html#running-sql-queries). These queries show the result modes without using any external data sources or sinks.
+
+# Explore your Data Source
+
+In order to explore the data stored in Kafka, execute a simple query:
 
 ```bash
 SELECT * FROM TaxiRides;
@@ -105,9 +109,9 @@ rideId                    taxiId                  driverId                   isS
 
 You can leave the result visualization mode by pressing `q`. The mode provides more functionality as shown at the bottom.
 
-Mention the `changelog` mode or leave it out?
-
 # Custom Functions
+
+Our environment is shipped with a set of specialized functions for the training data. In order to list all user-defined functions use the `SHOW FUNCTIONS` statement: 
 
 ```bash
 Flink SQL> SHOW FUNCTIONS
