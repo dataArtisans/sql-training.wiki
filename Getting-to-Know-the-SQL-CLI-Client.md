@@ -145,7 +145,7 @@ Views created within a CLI session can also be removed again using the `DROP VIE
 
 # Exercises
 
-## Output the Events of a Particular Ride
+## Particular Ride
 
 Write a query that outputs the start and end event of ride `74903`.
 
@@ -199,7 +199,7 @@ SELECT * FROM TaxiRides WHERE isInNYC(lon, lat);
 The query filters by using the UDF `isInNYC`.
 </details>
 
-## Create NYC Rides View
+## NYC Rides View
 
 Create a view `nyc_view` for all ride events that happened in New York City.
 
@@ -215,7 +215,7 @@ CREATE VIEW nyc_view AS SELECT * FROM TaxiRides WHERE isInNYC(lon, lat);
 The statement creates a view from the query of the previous exercise.
 </details>
 
-## Create NYC Areas View
+## NYC Areas Rides View
 
 Create a view `nyc_area_view` and enrich all ride events with their area id.
 
