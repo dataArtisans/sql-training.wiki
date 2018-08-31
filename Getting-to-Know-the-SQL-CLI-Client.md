@@ -157,11 +157,12 @@ The output should look similar to:
                      false     2013-01-01 02:41:29.0
 ```
 
-details>
-<summary>Press here to see the solution</summary>
-<br>
-`SELECT DISTINCT isStart, rowTime FROM TaxiRides WHERE rideId=74903`
 <details>
+<summary>Press here to see the solution</summary>
+`SELECT DISTINCT isStart, rowTime FROM TaxiRides WHERE rideId=74903`
+
+The query filters by the ride id. Since the data seems not to be normalized, we remove duplicates.
+</details>
 
 ## Output the Events of all Rides that
 
