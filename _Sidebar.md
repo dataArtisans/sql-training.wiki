@@ -7,4 +7,4 @@ Sessions
 3. [SQL on Streams](SQL-on-streams)
 4. [Running Queries on Streams](Running-queries-on-streams)
 5. [Table API and SQL Ecosystem](Table-API-and-SQL-Ecosystem)
-6. [Writing to external systems](Writing-to-external-systems)
+6. [Writing to External Systems](Writing-to-external-systems)
