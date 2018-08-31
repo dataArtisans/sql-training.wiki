@@ -8,20 +8,22 @@ In the following, we show how to use the CLI client and present the tables and f
 
 # Provided Tables
 
-List tables.
+You can list all available tables using the `SHOW TABLES` command. It lists table sources and sinks as well as views.
 
 ```bash
-SHOW TABLES;
+Flink SQL> SHOW TABLES;
 AreaCnts_sink
 TaxiRides
 TenMinPsgCnts_sink
 ```
 
-## Source Table
+## Source Tables
+
+Source tables cannot be used as the target of an `INSERT INTO` clause in a SQL query.
 
 ### TaxiRides
 
-Describe the schema and the data.
+The `TaxiRides` table represents an external _append source_ that is the main data source in our training. It reads JSON data stored in Apache Kafka using the topic `TaxiRides`. You can get information about its schema using the `DESCRIBE` statement.
 
 ```bash
 Flink SQL> DESCRIBE TaxiRides;
@@ -36,13 +38,49 @@ root
  |-- psgCnt: Integer
 ```
 
+The fields contain the following information:
+
+```
+rideId      // a unique id for each ride
+taxiId      // a unique id for each taxi
+driverId    // a unique id for each driver
+isStart     // flag for pick-up (true) or drop-off (false) event
+lon         // the longitude of the pick-up or drop-off location
+lat         // the latitude of the pick-up or drop-off location
+rowTime     // time of pick-up or drop-off event
+psgCnt      // number of passengers on the ride
+```
+
 ## Sink Tables
 
-Sink table cannot be used in the `FROM` clause of a SQL query.
+Sink tables cannot be used in the `FROM` clause of a SQL query.
 
 ### AreaCnts_sink
 
+The `AreaCnts_sink` table represents an external _upsert sink_ that writes to Elasticsearch using the index `area-cnts`.
+
+It consists of an area identifier and count:
+
+```bash
+Flink SQL> DESCRIBE AreaCnts_sink;
+root
+ |-- areaId: Integer
+ |-- cnt: Long
+```
+
 ### TenMinPsgCnts_sink
+
+The `TenMinPsgCnts_sink` table represents an external _append sink_ that writes to Apache Kafka using the topic `TenMinPsgCnts`.
+
+It consists of a start time, end time, and count:
+
+```bash
+Flink SQL> DESCRIBE TenMinPsgCnts_sink;
+root
+ |-- cntStart: Timestamp
+ |-- cntEnd: Timestamp
+ |-- cnt: Long
+```
 
 # Run a Query
 
@@ -65,7 +103,7 @@ rideId                    taxiId                  driverId                   isS
   9008                2013006964                2013006960                      true                -74.004845                 40.718998     2013-01-01 00:23:00.0                         1
 ```
 
-You can leave the result visualization mode by pressing `q`. The mode provides more functionality as shows at the bottom.
+You can leave the result visualization mode by pressing `q`. The mode provides more functionality as shown at the bottom.
 
 Mention the `changelog` mode or leave it out?
 
