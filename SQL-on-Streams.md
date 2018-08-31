@@ -4,7 +4,7 @@ Specifically, you will learn about
 
 * Flink's concept of *Dynamic Tables*
 * Stream-Table conversions
-* Event Time and Processing Time handing in SQL
+* Event-Time and Processing-Time handing in SQL
 * Supported window operations
 * Reasoning about and managing query state
 * Operators and Append-only and Update streams
