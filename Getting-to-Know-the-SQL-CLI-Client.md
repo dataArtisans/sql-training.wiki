@@ -145,6 +145,48 @@ Views created within a CLI session can also be removed again using the `DROP VIE
 
 # Exercises
 
+## Output the Events of a Particular Ride
+
+Write a query that outputs the start and end event of ride `74903`.
+
+The output should look similar to:
+
+```
+                   isStart                   rowTime
+                      true     2013-01-01 02:28:05.0
+                     false     2013-01-01 02:41:29.0
+```
+
+details>
+<summary>Press here to see the solution</summary>
+<br>
+`SELECT DISTINCT isStart, rowTime FROM TaxiRides WHERE rideId=74903`
+<details>
+
+## Output the Events of all Rides that
+
+The task of the "Taxi Ride Cleansing" exercise is to cleanse a stream of TaxiRide events by removing events that do not start or end in New York City.
+
+The output should look similar to:
+
+```
+                    rideId                    taxiId                  driverId                   isStart                       lon                       lat                   row
+                         1                2013000001                2013000001                      true                 -73.99078                  40.76088     2013-01-01 00:00:
+                         2                2013000002                2013000002                      true                -73.978325                  40.77809     2013-01-01 00:00:
+                         3                2013000003                2013000003                      true                 -73.98962                  40.72999     2013-01-01 00:00:
+                         4                2013000004                2013000004                      true                -73.981575                  40.76763     2013-01-01 00:00:
+                         5                2013000005                2013000005                      true                 -74.00053                 40.737343     2013-01-01 00:00:
+                         6                2013000006                2013000006                      true                -73.866135                  40.77109     2013-01-01 00:00:
+                         7                2013000007                2013000007                      true                 -74.00693                 40.740765     2013-01-01 00:00:
+                         8                2013000008                2013000008                      true                -73.955925                 40.781887     2013-01-01 00:00:
+                         9                2013000009                2013000009                      true                 -73.99988                 40.743343     2013-01-01 00:00:
+                        10                2013000010                2013000010                      true                -73.989845                  40.75804     2013-01-01 00:00:
+                        11                2013000011                2013000011                      true                -73.870834                  40.77377     2013-01-01 00:00:
+
+```
+
+The solution can be found here: SELECT * FROM TaxiRides WHERE isInNYC(lon, lat)
+
 * Simple SELECT FROM WHERE query
   * without UDF
   * with UDF
