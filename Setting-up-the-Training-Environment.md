@@ -30,7 +30,9 @@ or downloading the [configuration file](https://raw.githubusercontent.com/dataAr
 
 # Starting the Training Environment
 
-To run the training environment, all required Docker images need to be present in the local image store. Docker will automatically check for missing images and download them from [Docker Hub](http://hub.docker.com). It will take a couple of minutes to download all required images (approx. 2.3 GB) when you run the command for the first time. Once the images are available, the environment starts in a few seconds.
+To run the training environment, the Docker engine needs to run on your machine.
+
+Moreover, all required Docker images need to be present in the local image store. Docker will automatically check for missing images and download them from [Docker Hub](http://hub.docker.com). It will take a couple of minutes to download all required images (approx. 2.3 GB) when you run the command for the first time. Once the images are available, the environment starts in a few seconds.
 
 ----
 **Note:** If you attend an on-site training, we distribute USB drives that contain all Docker images to avoid stressing the conference WiFi. Once you plugged the USB drive in, run the following command to load all Docker images into your local image store.
