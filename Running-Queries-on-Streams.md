@@ -2,7 +2,7 @@ In this session you will learn to how to write different kinds of queries on dat
 
 # Time-based Queries
 
-The following exercises aggregate data based on the time when events have occurred. The queries consume an _append-only_ stream and produce an _append-only_ stream. Updates or deletions are not necessary.
+The following exercises process data based on the time when events have occurred. The queries consume an _append-only_ stream and produce an _append-only_ stream. Updates or deletions are not necessary.
 
 ## Windowed Ride Count
 
@@ -117,6 +117,57 @@ The resulting `durationMin` column contains the duration between both timestamps
 </details>
 
 # Materializing Queries
+
+The following exercises process data by continuously updating their results. Queries produce updates and/or deletions.
+
+## Ride Count per Area and Hour of Day
+
+In this exercise we want to count the total number of rides per area for every hour of a day.
+
+Because we are interested in getting results as early as possible and might want to update results at a later point in time, use a materializing query. We could use a time-based query for this task, however, we would need to wait until an hour has passed in event-time for the first results.
+
+Please note that we are only interested in events that start or end in New York City.
+
+Use the provided `toAreaId` to convert coordinates to an area id. Use the built-in `CEIL` function to round timestamps to the next full hour.
+
+Because we are not interested in areas with little activity, return only counts that include more than 60 events.
+
+The output should look similar to:
+
+```
+                     area                         t                       cnt
+                     45548     2013-01-01 01:00:00.0                       102
+                     52543     2013-01-01 01:00:00.0                        71
+                     51540     2013-01-01 01:00:00.0                        64
+                     51780     2013-01-01 01:00:00.0                        69
+                     50801     2013-01-01 01:00:00.0                       103
+                     49551     2013-01-01 01:00:00.0                        92
+                     46298     2013-01-01 01:00:00.0                        69
+                     53283     2013-01-01 01:00:00.0                        66
+                     48808     2013-01-01 01:00:00.0                        72
+                     47293     2013-01-01 01:00:00.0                        68
+                     50044     2013-01-01 01:00:00.0                        65
+```
+
+<details>
+<summary>Click to see the solution.</summary>
+
+```sql
+SELECT
+  toAreaId(lon, lat) AS area,
+  CEIL(rowTime TO HOUR) AS t,
+  COUNT(*) AS cnt
+FROM TaxiRides
+WHERE isInNYC(lon, lat)
+GROUP BY
+  toAreaId(lon, lat),
+  CEIL(rowTime TO HOUR)
+HAVING COUNT(*) > 60;
+```
+
+The query is a typical `SELECT FROM GROUP BY` query without any time operations. After filtering by rides in New York City, the result is grouped by area id and hour of the day (computed by the `CEIL(timestamp TO HOUR)` function). By using the `HAVING` clause, we only return counts that are greater than 60.
+
+</details>
 
 * Departing rides per area and hour of day [Reference Solution](Reference-Solution:-Ride-Count-per-Hour-of-Day)
 
