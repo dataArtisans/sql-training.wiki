@@ -61,9 +61,35 @@ HAVING COUNT(*) > 5;
 The query filters out events that do not start in New York City. It uses a tumbling window of 5 minutes on the `rowTime` time attribute. The result is grouped by the area id and the tumbling window. For every group, we return the area id, the end boundary of the window, and the aggregated count. We only return counts that are greater than 5.
 </details>
 
-* Number of arriving and departing rides per area and 5 minutes [Reference Solution](Reference-Solution:-Ride-Count-per-5-Minutes)
-* Compute length of all rides. 
-[Reference Solution](Reference-Solution:-Ride-Duration)
+## Compute the Ride Duration
+
+In this exercise we want to compute the duration of taxi rides. For every ride, return the ride duration between start and end event in minutes. This means that we need join start event and end event based on the ride id.
+
+Please note that we are only interested in events that start or end in New York City.
+
+Because we don't want to wait forever for taxi rides that might have ended outside of New York City, allow for discarding start events with no end events from Flink's state. You can do this by declaring a time-windowed join that only matches events that arrive within 2 hours after a start event has arrived.
+
+Use the provided `timeDiff` function to return the difference of two timestamps in milliseconds.
+
+<details>
+<summary>Click to see the solution.</summary>
+
+```sql
+SELECT
+  s.rideId,
+  timeDiff(s.rowTime, e.rowTime) / 60000 AS durationMin
+FROM
+  (SELECT * FROM TaxiRides WHERE isStart AND isInNYC(lon, lat)) s,
+  (SELECT * FROM TaxiRides WHERE NOT isStart AND isInNYC(lon, lat)) e
+WHERE
+  s.rideId = e.rideId AND
+  e.rowTime BETWEEN s.rowTime AND s.rowTime + INTERVAL '2' HOUR;
+```
+
+This query performs a time-windowed join between two subqueries. The first subquery `s` returns the start events within New York City. The second subquery `e` returns the end events within New York City.
+
+Both tables are joined on the `rideId` column. Additionally, the `WHERE` clause specifies time constraints between an end event and a start event. This ensures to only join two taxi rides if the end event arrives within 2 hours after the start event.
+</details>
 
 # Materializing Queries
 
