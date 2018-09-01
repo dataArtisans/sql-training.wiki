@@ -71,6 +71,29 @@ Because we don't want to wait forever for taxi rides that might have ended outsi
 
 Use the provided `timeDiff` function to return the difference of two timestamps in milliseconds.
 
+The output should look similar to:
+
+```
+                   rideId               durationMin
+                        65                         0
+                        77                         1
+                        70                         1
+                        94                         1
+                        53                         2
+                       117                         1
+                       120                         1
+                       207                         0
+                         9                         2
+                       362                         0
+                       319                         0
+                        15                         3
+                        35                         3
+                        43                         3
+                        47                         3
+                        50                         3
+                       115                         2
+```
+
 <details>
 <summary>Click to see the solution.</summary>
 
@@ -89,6 +112,8 @@ WHERE
 This query performs a time-windowed join between two subqueries. The first subquery `s` returns the start events within New York City. The second subquery `e` returns the end events within New York City.
 
 Both tables are joined on the `rideId` column. Additionally, the `WHERE` clause specifies time constraints between an end event and a start event. This ensures to only join two taxi rides if the end event arrives within 2 hours after the start event.
+
+The resulting `durationMin` column contains the duration between both timestamps in minutes.
 </details>
 
 # Materializing Queries
