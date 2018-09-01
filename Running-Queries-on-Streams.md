@@ -169,9 +169,36 @@ The query is a typical `SELECT FROM GROUP BY` query without any time operations.
 
 </details>
 
-* Departing rides per area and hour of day [Reference Solution](Reference-Solution:-Ride-Count-per-Hour-of-Day)
-
 # Combining Time-based and Materializing Queries
+
+The following exercises process data by continuously updating their results with input from time-based operations. Queries produce updates and/or deletions.
+
+## Average Ride Duration per Hour
+
+This exercise extends the query used in the previous _Compute the Ride Duration_ exercise.
+
+TODO continue here
+
+<details>
+<summary>Click to see the solution.</summary>
+
+```sql
+SELECT
+  toAreaId(s.lon, s.lat) AS area,
+  AVG(timeDiff(s.rowTime, e.rowTime) / 60000) AS avgDurationMin
+FROM
+  (SELECT * FROM TaxiRides WHERE isStart AND isInNYC(lon, lat)) s,
+  (SELECT * FROM TaxiRides WHERE NOT isStart AND isInNYC(lon, lat)) e
+WHERE
+  s.rideId = e.rideId AND
+  e.rowTime BETWEEN s.rowTime AND s.rowTime + INTERVAL '2' HOUR
+GROUP BY
+  toAreaId(s.lon, s.lat);
+```
+
+
+
+</details>
 
 * Average ride length per hour [Reference Solution](Reference-Solution:-Average-Ride-Duration)
 
