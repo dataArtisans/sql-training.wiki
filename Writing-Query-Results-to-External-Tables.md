@@ -80,6 +80,27 @@ Elasticsearch offers a REST API that can be accessed at [http://localhost:9200](
 * Return content of the `area-cnts` index: [http://localhost:9200/area-cnts/_search](http://localhost:9200/area-cnt/_search)
 * Show count for the Madison Square Garden area (AreaId `49791`): [http://localhost:9200/area-cnts/_search?q=areaId:49791](http://localhost:9200/area-cnt/_search?q=areaId:49791)
 
+While a query is running, you should see that the document counters (`_all.primaries.docs.count` and `_all.primaries.docs.deleted`, see below) are growing when refreshing the stats of the `area-cnts` index ([http://localhost:9200/area-cnts/_stats](http://localhost:9200/area-cnt/_stats)).
+
+```
+{
+  "_shards": {
+    "total": 10,
+    "successful": 5,
+    "failed": 0
+  },
+  "_all": {
+    "primaries": {
+      "docs": {
+        "count": 15233,
+        "deleted": 78447
+      },
+      "store": {
+        "size_in_bytes": 3576466
+      },
+      ...
+```
+
 **Note:** An `INSERT INTO` query cannot be stopped from the CLI client yet. Please use the Flink web UI (at [http://localhost:8081](http://localhost:8081)) to inspect the query and cancel it.
 
 <details>
