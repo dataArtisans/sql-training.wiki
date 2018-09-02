@@ -10,6 +10,13 @@ For continuously determining the city's taxi traffic situation, count the number
 
 We are only interested in events that start or end in New York City and areas with at least 5 arriving or departing rides.
 
+<details>
+<summary>Click here for hints.</summary>
+
+* Use the provided `toAreaId` to convert coordinates to an area id.
+</details>
+
+<br>
 The output should look similar to:
 
 ```
@@ -56,7 +63,7 @@ In this exercise we want to compute the duration of every taxi ride, i.e., the t
 We are only interested in rides that start and end in New York City and take less than two hours. 
 
 <details>
-<summary>Click here for hints</summary>
+<summary>Click here for hints.</summary>
 
 * Filter the `TaxiRides` table to separate start and end events.
 * Use a time-windowed join to associate the start and end events of a ride. Only join an end event if it arrives within 2 hours after a start event has arrived.
@@ -111,31 +118,34 @@ The following exercises process data by continuously updating their results. Que
 
 ## Ride Count per Area and Hour of Day
 
-In this exercise we want to count the total number of rides per area for every hour of a day.
+In this exercise we want to count the total number of arriving and departing rides per area for every hour of a day, i.e., the total number of rides per area that happen from 12pm to 1am, 1am to 2am, and so on. Hence, we do not want a separate count for every day but the combined counts of all days for every hour.
 
-Because we are interested in getting results as early as possible and might want to update results at a later point in time, use a materializing query. We could use a time-based query for this task, however, we would need to wait until an hour has passed in event-time for the first results.
+We are only interested in events that start or end in New York City. To limit the size of the result, return only areas with counts that include more than 60 events.
 
-Please note that we are only interested in events that start or end in New York City.
+<details>
+<summary>Click here for hints.</summary>
 
-Use the provided `toAreaId` to convert coordinates to an area id. Use the built-in `CEIL` function to round timestamps to the next full hour.
+* The query is similar to the query of the "Windowed Ride Count" exercise but differs in the GROUP BY clause, because it updates previous counts every day.
+* Use the built-in `CEIL` function to round timestamps to the next full hour.
+* Use the provided `toAreaId` to convert coordinates to an area id.
+</details>
 
-Because we are not interested in areas with little activity, return only counts that include more than 60 events.
-
+<br>
 The output should look similar to:
 
 ```
-                     area                         t                       cnt
-                     45548     2013-01-01 01:00:00.0                       102
-                     52543     2013-01-01 01:00:00.0                        71
-                     51540     2013-01-01 01:00:00.0                        64
-                     51780     2013-01-01 01:00:00.0                        69
-                     50801     2013-01-01 01:00:00.0                       103
-                     49551     2013-01-01 01:00:00.0                        92
-                     46298     2013-01-01 01:00:00.0                        69
-                     53283     2013-01-01 01:00:00.0                        66
-                     48808     2013-01-01 01:00:00.0                        72
-                     47293     2013-01-01 01:00:00.0                        68
-                     50044     2013-01-01 01:00:00.0                        65
+area       isStart      t                               cnt
+56295          true     2013-01-01 04:00:00.0            83
+48559          true     2013-01-01 04:00:00.0           139
+49792          true     2013-01-01 04:00:00.0            64
+46048          true     2013-01-01 04:00:00.0            64
+49552         false     2013-01-01 04:00:00.0            75
+49792         false     2013-01-01 04:00:00.0           170
+49789         false     2013-01-01 04:00:00.0            66
+56294          true     2013-01-01 04:00:00.0            75
+51300          true     2013-01-01 04:00:00.0            64
+50041          true     2013-01-01 04:00:00.0            65
+46290          true     2013-01-01 04:00:00.0            66
 ```
 
 <details>
@@ -144,49 +154,52 @@ The output should look similar to:
 ```sql
 SELECT
   toAreaId(lon, lat) AS area,
+  isStart,
   CEIL(rowTime TO HOUR) AS t,
   COUNT(*) AS cnt
 FROM TaxiRides
 WHERE isInNYC(lon, lat)
 GROUP BY
   toAreaId(lon, lat),
+  isStart,
   CEIL(rowTime TO HOUR)
 HAVING COUNT(*) > 60;
 ```
 
-The query is a typical `SELECT FROM GROUP BY` query without any time operations. After filtering by rides in New York City, the result is grouped by area id and hour of the day (computed by the `CEIL(timestamp TO HOUR)` function). By using the `HAVING` clause, we only return counts that are greater than 60.
+The query is a typical `SELECT FROM GROUP BY` query. After filtering by rides in New York City, the result is grouped by area id, isStart flag, and hour of the day (computed by the `CEIL(timestamp TO HOUR)` function). By using the `HAVING` clause, we only return counts that are greater than 60.
 
 </details>
 
-# Combining Time-based and Materializing Queries
+# Combining Streaming and Materializing Operations
 
-The following exercises process data by continuously updating their results with input from time-based operations. Queries produce updates and/or deletions.
+The following exercises process data by continuously updating their results with input from streaming operations. Queries produce updates and deletions.
 
 ## Average Ride Duration per Area
 
-This exercise extends the query used in the previous _Compute the Ride Duration_ exercise and is also similar to the _Ride Count per Area and Hour of Day_ exercise. Use the computed ride duration between start and end event by calculating the average ride duration per area in New York City. 
+For this exercise, you should compute the average duration of departing rides for each area in New York City. You can reuse the query of the previous _Compute the Ride Duration_ exercise.
 
-Again, you can join start event and end event based on the ride id and declare a time-windowed join that only matches events that arrive within 2 hours after a start event has arrived. Compute the duration average per area in minutes with the aid of the `toAreaId` and `timeDiff` function.
+<details>
+<summary>Click here for hints.</summary>
+
+* You can register the query of the _Compute the Ride Duration_ exercise as a `VIEW`.
+* Use the provided `toAreaId` to convert coordinates to an area id.
+</details>
+<br>
 
 The output should look similar to:
 ```
-                     area            avgDurationMin
-                     54791                         0
-                     50053                         1
-                     46307                         1
-                     56566                         2
-                     58283                         1
-                     48301                         0
-                     51285                         2
-                     71191                         0
-                     54541                         0
-                     44318                         3
-                     55284                         3
-                     43574                         3
-                     53042                         3
-                     58528                         3
-                     51052                         2
-                     55044                         2
+area            avgDurationMin
+55787                       11
+34327                       17
+49329                       18
+50548                       11
+59826                       13
+55551                       15
+69314                       15
+64323                       18
+55566                       15
+48061                       16
+37828                        9
 ```
 
 <details>
@@ -210,7 +223,7 @@ This query performs a time-windowed join between two subqueries. The first subqu
 
 Both tables are joined on the `rideId` column. Additionally, the `WHERE` clause specifies time constraints between an end event and a start event. This ensures to only join two taxi rides if the end event arrives within 2 hours after the start event.
 
-Joined records are grouped by area id. A result updating average is calculated for all durations in an area.
+The joined records are grouped by the id of the departure area and the average ride duration is computed and updated from all rides of a departure area.
 
 </details>
 
