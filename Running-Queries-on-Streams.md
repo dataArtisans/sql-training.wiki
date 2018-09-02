@@ -173,11 +173,32 @@ The query is a typical `SELECT FROM GROUP BY` query without any time operations.
 
 The following exercises process data by continuously updating their results with input from time-based operations. Queries produce updates and/or deletions.
 
-## Average Ride Duration per Hour
+## Average Ride Duration per Area
 
-This exercise extends the query used in the previous _Compute the Ride Duration_ exercise.
+This exercise extends the query used in the previous _Compute the Ride Duration_ exercise and is also similar to the _Ride Count per Area and Hour of Day_ exercise. Use the computed ride duration between start and end event by calculating the average ride duration per area. 
 
-TODO continue here
+Again, you can join start event and end event based on the ride id and declare a time-windowed join that only matches events that arrive within 2 hours after a start event has arrived. Compute the duration average per area in minutes with the aid of the `toAreaId` and `timeDiff` function.
+
+The output should look similar to:
+```
+                     area            avgDurationMin
+                     54791                         0
+                     50053                         1
+                     46307                         1
+                     56566                         2
+                     58283                         1
+                     48301                         0
+                     51285                         2
+                     71191                         0
+                     54541                         0
+                     44318                         3
+                     55284                         3
+                     43574                         3
+                     53042                         3
+                     58528                         3
+                     51052                         2
+                     55044                         2
+```
 
 <details>
 <summary>Click to see the solution.</summary>
@@ -196,11 +217,13 @@ GROUP BY
   toAreaId(s.lon, s.lat);
 ```
 
+This query performs a time-windowed join between two subqueries. The first subquery `s` returns the start events within New York City. The second subquery `e` returns the end events within New York City.
 
+Both tables are joined on the `rideId` column. Additionally, the `WHERE` clause specifies time constraints between an end event and a start event. This ensures to only join two taxi rides if the end event arrives within 2 hours after the start event.
+
+Joined records are grouped by area id. A result updating average is calculated for all durations in an area.
 
 </details>
-
-* Average ride length per hour [Reference Solution](Reference-Solution:-Average-Ride-Duration)
 
 # Bonus
 
