@@ -175,7 +175,7 @@ The following exercises process data by continuously updating their results with
 
 ## Average Ride Duration per Area
 
-This exercise extends the query used in the previous _Compute the Ride Duration_ exercise and is also similar to the _Ride Count per Area and Hour of Day_ exercise. Use the computed ride duration between start and end event by calculating the average ride duration per area. 
+This exercise extends the query used in the previous _Compute the Ride Duration_ exercise and is also similar to the _Ride Count per Area and Hour of Day_ exercise. Use the computed ride duration between start and end event by calculating the average ride duration per area in New York City. 
 
 Again, you can join start event and end event based on the ride id and declare a time-windowed join that only matches events that arrive within 2 hours after a start event has arrived. Compute the duration average per area in minutes with the aid of the `toAreaId` and `timeDiff` function.
 
@@ -225,6 +225,38 @@ Joined records are grouped by area id. A result updating average is calculated f
 
 </details>
 
-# Bonus
+# Bonus: Areas with Leaving People
+
+In this exercise we want to return the areas where more than 10 people left in the last 10 minutes. Compute the area id and people count for each area.
+
+Because the query should return a new row with an updated count whenever a new start event arrives, use a SQL `OVER` window (also known as SQL window functions).   
+
+<details>
+<summary>Click to see the solution.</summary>
+
+```sql
+SELECT
+  areaId,
+  peopleCnt
+FROM
+  (
+    SELECT
+      areaId,
+      SUM(psgCnt) OVER w AS peopleCnt
+    FROM
+      (SELECT toAreaId(lon, lat) AS areaId, rowTime, psgCnt FROM TaxiRides WHERE isStart)
+    WINDOW w AS (
+      PARTITION BY areaId
+      ORDER BY rowTime RANGE BETWEEN INTERVAL '10' MINUTE PRECEDING AND CURRENT ROW
+    )
+  )
+WHERE peopleCnt > 10;
+```
+
+TODO
+
+The subquery returns all start events with a converted area id. For every area id, the query computesaround the current row
+
+</details>
 
 * Areas from which at least 10 people left in the last 10 minutes [Reference Solution](Reference-Solution:-Areas-with-Leaving-People)
