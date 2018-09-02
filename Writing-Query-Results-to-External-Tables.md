@@ -1,4 +1,4 @@
-Flink SQL and the SQL CLI client support the `INSERT INTO` clause to write the result of a `SELECT` query into a table. The Table must have been previously registered as a _sink table_. The training environment provides two sink tables, `TenMinPsgCnts_sink` and `AreaCnts_sink`, which are described in more details [here](../Getting-to-Know-the-SQL-CLI-Client#sink-tables).
+Flink SQL and the SQL CLI client support the `INSERT INTO` clause to write the result of a `SELECT` query into a table. The table must have been previously registered as a _sink table_. The training environment provides two sink tables, `TenMinPsgCnts_sink` and `AreaCnts_sink`, which are described in more details [here](../Getting-to-Know-the-SQL-CLI-Client#sink-tables).
 
 # Writing an Append-only Table to Kafka
 
@@ -16,7 +16,7 @@ root
  |-- cnt: Long
 ```
 
-You can run the following command (from the folder with the `docker-compose.yml` file) to print what was a query writes to the Kafka sink topic.
+You can run the following command (from the folder containing the `docker-compose.yml` file) to print what a query writes to the Kafka sink topic.
 
 ```bash
 docker-compose exec sql-client /opt/kafka-client/bin/kafka-console-consumer.sh --bootstrap-server kafka:9092 --topic TenMinPsgCnts --from-beginning
