@@ -1,4 +1,4 @@
-In this session you will learn to how to write different kinds of queries on data streams.
+In this session you will learn how to write different kinds of queries on data streams.
 
 # Streaming Queries
 
@@ -56,14 +56,14 @@ GROUP BY
 HAVING COUNT(*) >= 5;
 ```
 
-The query filters out events that do not start in New York City. It uses a tumbling window of 5 minutes on the `rowTime` time attribute. The result is grouped by the area id, the isStart flag, and the tumbling window. For every group, we return the area id, the isStart flag, the end boundary of the window, and the aggregated count. We only return counts that are equal or greater than 5.
+The query filters out events that do not start in New York City. It uses a tumbling window of 5 minutes on the `rowTime` time attribute. The result is grouped by the area id, the `isStart` flag, and the tumbling window. For every group, we return the area id, the `isStart` flag, the end boundary of the window, and the aggregated count. We only return counts that are equal or greater than 5.
 
 ----
 </details>
 
 ## Compute the Ride Duration
 
-In this exercise we want to compute the duration of every taxi ride, i.e., the time between its start and end event, in minutes. This means that we need join start event and end event based on the ride id. 
+In this exercise we want to compute the duration of every taxi ride, i.e., the time between its start and end event, in minutes. This means that we need to join start event and end event based on the ride id. 
 
 We are only interested in rides that start and end in New York City and take less than two hours. 
 
@@ -181,7 +181,7 @@ We are only interested in events that start or end in New York City. To limit th
 <summary>Click here for hints.</summary>
 
 ----
-* The query is similar to the query of the "Windowed Ride Count" exercise but differs in the GROUP BY clause, because it updates previous counts every day.
+* The query is similar to the query of the _Windowed Ride Count_ exercise but differs in the GROUP BY clause, because it updates previous counts every day.
 * Use the built-in `CEIL` function to round timestamps to the next full hour.
 * Use the provided `toAreaId` to convert coordinates to an area id.
 
@@ -225,7 +225,7 @@ GROUP BY
 HAVING COUNT(*) > 60;
 ```
 
-The query is a typical `SELECT FROM GROUP BY` query. After filtering by rides in New York City, the result is grouped by area id, isStart flag, and hour of the day (computed by the `CEIL(timestamp TO HOUR)` function). By using the `HAVING` clause, we only return counts that are greater than 60.
+The query is a typical `SELECT FROM GROUP BY` query. After filtering by rides in New York City, the result is grouped by area id, `isStart` flag, and hour of the day (computed by the `CEIL(timestamp TO HOUR)` function). By using the `HAVING` clause, we only return counts that are greater than 60.
 
 ----
 </details>
@@ -305,7 +305,7 @@ We are only interested in rides that depart from New York City.
 <summary>Click here for hints.</summary>
 
 ----
-* First, filter for ride start events that happen in New York City.
+* First, filter for ride start events that happened in New York City.
 * Because the query should return a new row with an updated count whenever a new start event arrives, use an `OVER` window to compute the running count per departure area.
 
 ----
