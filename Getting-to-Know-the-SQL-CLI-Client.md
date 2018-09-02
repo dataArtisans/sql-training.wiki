@@ -179,19 +179,22 @@ Write a query that outputs the start and end event of ride `123`.
 The output should look similar to:
 
 ```
-                   isStart                   rowTime
-                      true     2013-01-01 00:01:00.0
-                     false     2013-01-01 00:07:00.0
+isStart                   rowTime
+   true     2013-01-01 00:01:00.0
+  false     2013-01-01 00:07:00.0
 ```
 
 <details>
 <summary>Click to see the solution.</summary>
 
+----
 ```sql
 SELECT isStart, rowTime FROM TaxiRides WHERE rideId=123;
 ```
 
 The query filters by the ride id.
+
+----
 </details>
 
 ## Cleanse the Rides
@@ -201,29 +204,31 @@ The task of this exercise is to cleanse a stream of `TaxiRide` events by removin
 The output should look similar to:
 
 ```
-                    rideId                    taxiId                  driverId                   isStart                       lon                       lat                   row
-                         1                2013000001                2013000001                      true                 -73.99078                  40.76088     2013-01-01 00:00:
-                         2                2013000002                2013000002                      true                -73.978325                  40.77809     2013-01-01 00:00:
-                         3                2013000003                2013000003                      true                 -73.98962                  40.72999     2013-01-01 00:00:
-                         4                2013000004                2013000004                      true                -73.981575                  40.76763     2013-01-01 00:00:
-                         5                2013000005                2013000005                      true                 -74.00053                 40.737343     2013-01-01 00:00:
-                         6                2013000006                2013000006                      true                -73.866135                  40.77109     2013-01-01 00:00:
-                         7                2013000007                2013000007                      true                 -74.00693                 40.740765     2013-01-01 00:00:
-                         8                2013000008                2013000008                      true                -73.955925                 40.781887     2013-01-01 00:00:
-                         9                2013000009                2013000009                      true                 -73.99988                 40.743343     2013-01-01 00:00:
-                        10                2013000010                2013000010                      true                -73.989845                  40.75804     2013-01-01 00:00:
-                        11                2013000011                2013000011                      true                -73.870834                  40.77377     2013-01-01 00:00:
-...
+rideId           taxiId         driverId          isStart              lon              lat          rowTime
+     1       2013000001       2013000001             true        -73.99078         40.76088     2013-01-01 00:00:00.0
+     2       2013000002       2013000002             true       -73.978325         40.77809     2013-01-01 00:00:00.0
+     3       2013000003       2013000003             true        -73.98962         40.72999     2013-01-01 00:00:00.0
+     4       2013000004       2013000004             true       -73.981575         40.76763     2013-01-01 00:00:00.0
+     5       2013000005       2013000005             true        -74.00053        40.737343     2013-01-01 00:00:00.0
+     6       2013000006       2013000006             true       -73.866135         40.77109     2013-01-01 00:00:00.0
+     7       2013000007       2013000007             true        -74.00693        40.740765     2013-01-01 00:00:00.0
+     8       2013000008       2013000008             true       -73.955925        40.781887     2013-01-01 00:00:00.0
+     9       2013000009       2013000009             true        -73.99988        40.743343     2013-01-01 00:00:00.0
+    10       2013000010       2013000010             true       -73.989845         40.75804     2013-01-01 00:00:00.0
+    11       2013000011       2013000011             true       -73.870834         40.77377     2013-01-01 00:00:00.0
 ```
 
 <details>
 <summary>Click to see the solution.</summary>
 
+----
 ```sql
 SELECT * FROM TaxiRides WHERE isInNYC(lon, lat);
 ```
 
 The query filters by using the UDF `isInNYC`.
+
+----
 </details>
 
 ## NYC Rides View
@@ -235,11 +240,14 @@ The output of `SELECT * FROM nyc_view` should be equal to the output of the prev
 <details>
 <summary>Click to see the solution.</summary>
 
+----
 ```sql
 CREATE VIEW nyc_view AS SELECT * FROM TaxiRides WHERE isInNYC(lon, lat);
 ```
 
 The statement creates a view from the query of the previous exercise.
+
+----
 </details>
 
 ## NYC Areas Rides View
@@ -249,23 +257,23 @@ Create a view `nyc_area_view` and enrich all ride events with their area id.
 The output of `SELECT * FROM nyc_area_view` should look similar to:
 
 ```
-                    rideId                    taxiId                  driverId                   isStart                    areaId                   rowTime                    ps
-                         1                2013000001                2013000001                      true                     47792     2013-01-01 00:00:00.0
-                         2                2013000002                2013000002                      true                     44301     2013-01-01 00:00:00.0
-                         3                2013000003                2013000003                      true                     54043     2013-01-01 00:00:00.0
-                         4                2013000004                2013000004                      true                     46298     2013-01-01 00:00:00.0
-                         5                2013000005                2013000005                      true                     52535     2013-01-01 00:00:00.0
-                         6                2013000006                2013000006                      true                     45881     2013-01-01 00:00:00.0
-                         7                2013000007                2013000007                      true                     51780     2013-01-01 00:00:00.0
-                         8                2013000008                2013000008                      true                     43567     2013-01-01 00:00:00.0
-                         9                2013000009                2013000009                      true                     51285     2013-01-01 00:00:00.0
-                        10                2013000010                2013000010                      true                     48292     2013-01-01 00:00:00.0
-...
+rideId            taxiId          driverId           isStart            areaId                   rowTime      psgCnt
+      1        2013000001        2013000001              true             47792     2013-01-01 00:00:00.0         1
+      2        2013000002        2013000002              true             44301     2013-01-01 00:00:00.0         5
+      3        2013000003        2013000003              true             54043     2013-01-01 00:00:00.0         1
+      4        2013000004        2013000004              true             46298     2013-01-01 00:00:00.0         2
+      5        2013000005        2013000005              true             52535     2013-01-01 00:00:00.0         4
+      6        2013000006        2013000006              true             45881     2013-01-01 00:00:00.0         6
+      7        2013000007        2013000007              true             51780     2013-01-01 00:00:00.0         6
+      8        2013000008        2013000008              true             43567     2013-01-01 00:00:00.0         3
+      9        2013000009        2013000009              true             51285     2013-01-01 00:00:00.0         1
+     10        2013000010        2013000010              true             48292     2013-01-01 00:00:00.0         3
 ```
 
 <details>
 <summary>Click to see the solution.</summary>
 
+----
 ```sql
 CREATE VIEW nyc_area_view AS
 SELECT rideId, taxiId, driverId, isStart, toAreaId(lon, lat) AS areaId, rowTime, psgCnt
@@ -273,4 +281,6 @@ FROM nyc_view;
 ```
 
 The statement creates a view using the view from the previous exercise. The UDF converts the coordinates to area ids.
+
+----
 </details>
