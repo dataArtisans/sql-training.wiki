@@ -1,6 +1,6 @@
 In this session you will learn to how to write different kinds of queries on data streams.
 
-# Time-based Queries
+# Streaming Queries
 
 The following exercises process data based on the time when events have occurred. The queries consume an _append-only_ stream and produce an _append-only_ stream. Updates or deletions are not necessary.
 
@@ -8,36 +8,22 @@ The following exercises process data based on the time when events have occurred
 
 For continuously determining the city's taxi traffic situation, count the number of arriving and departing rides per area in a window of 5 minutes.
 
-Please note that we are only interested in events that start or end in New York City.
-
-Because we are not interested in areas with little activity, return only counts that include more than 5 events.
+We are only interested in events that start or end in New York City and areas with at least 5 arriving or departing rides.
 
 The output should look similar to:
 
 ```
-                     area                         t                       cnt
-                     46298     2013-01-01 00:05:00.0                         6
-                     49282     2013-01-01 00:05:00.0                         6
-                     45881     2013-01-01 00:05:00.0                         8
-                     51781     2013-01-01 00:05:00.0                         8
-                     49551     2013-01-01 00:05:00.0                         9
-                     71191     2013-01-01 00:05:00.0                         6
-                     47550     2013-01-01 00:10:00.0                         6
-                     47789     2013-01-01 00:10:00.0                         6
-                     54285     2013-01-01 00:10:00.0                        10
-                     47288     2013-01-01 00:10:00.0                         6
-                     51781     2013-01-01 00:10:00.0                        20
-                     45548     2013-01-01 00:10:00.0                        16
-                     46039     2013-01-01 00:10:00.0                        10
-                     49300     2013-01-01 00:10:00.0                         7
-                     51047     2013-01-01 00:10:00.0                        12
-                     54035     2013-01-01 00:10:00.0                         6
-                     47044     2013-01-01 00:10:00.0                         6
-                     50041     2013-01-01 00:10:00.0                         6
-                     53043     2013-01-01 00:10:00.0                         8
-                     55537     2013-01-01 00:10:00.0                         6
-                     46298     2013-01-01 00:10:00.0                        16
-                     53546     2013-01-01 00:10:00.0                         6
+area         isStart      t                             cnt
+49282        true         2013-01-01 00:05:00.0           6
+45881        true         2013-01-01 00:05:00.0           8
+51781        true         2013-01-01 00:05:00.0           8
+49551        true         2013-01-01 00:05:00.0           7
+48540        true         2013-01-01 00:10:00.0           6
+51795        true         2013-01-01 00:10:00.0           6
+47550        true         2013-01-01 00:10:00.0           6
+54285        true         2013-01-01 00:10:00.0           8
+51781        true         2013-01-01 00:10:00.0          17
+45548        true         2013-01-01 00:10:00.0          14
 ```
 
 The `t` column represents the end of every 5-minute window.
@@ -48,50 +34,53 @@ The `t` column represents the end of every 5-minute window.
 ```sql
 SELECT
   toAreaId(lon, lat) AS area,
+  isStart,
   TUMBLE_END(rowTime, INTERVAL '5' MINUTE) AS t,
   COUNT(*) AS cnt
 FROM TaxiRides
 WHERE isInNYC(lon, lat)
 GROUP BY
   toAreaId(lon, lat),
+  isStart,
   TUMBLE(rowTime, INTERVAL '5' MINUTE)
-HAVING COUNT(*) > 5;
+HAVING COUNT(*) >= 5;
 ```
 
-The query filters out events that do not start in New York City. It uses a tumbling window of 5 minutes on the `rowTime` time attribute. The result is grouped by the area id and the tumbling window. For every group, we return the area id, the end boundary of the window, and the aggregated count. We only return counts that are greater than 5.
+The query filters out events that do not start in New York City. It uses a tumbling window of 5 minutes on the `rowTime` time attribute. The result is grouped by the area id, the isStart flag, and the tumbling window. For every group, we return the area id, the isStart flag, the end boundary of the window, and the aggregated count. We only return counts that are equal or greater than 5.
 </details>
 
 ## Compute the Ride Duration
 
-In this exercise we want to compute the duration of taxi rides. For every ride, return the ride duration between start and end event in minutes. This means that we need join start event and end event based on the ride id.
+In this exercise we want to compute the duration of every taxi ride, i.e., the time between its start and end event, in minutes. This means that we need join start event and end event based on the ride id. 
 
-Please note that we are only interested in events that start or end in New York City.
+We are only interested in rides that start and end in New York City and take less than two hours. 
 
-Because we don't want to wait forever for taxi rides that might have ended outside of New York City, allow for discarding start events with no end events from Flink's state. You can do this by declaring a time-windowed join that only matches events that arrive within 2 hours after a start event has arrived.
+<details>
+<summary>Click here for hints</summary>
 
-Use the provided `timeDiff` function to return the difference of two timestamps in milliseconds.
+* Filter the `TaxiRides` table to separate start and end events.
+* Use a time-windowed join to associate the start and end events of a ride. Only join an end event if it arrives within 2 hours after a start event has arrived.
+* Use the provided `timeDiff` function to return the difference of two timestamps in milliseconds.
 
+</details>
+
+<br>
 The output should look similar to:
 
 ```
-                   rideId               durationMin
-                        65                         0
-                        77                         1
-                        70                         1
-                        94                         1
-                        53                         2
-                       117                         1
-                       120                         1
-                       207                         0
-                         9                         2
-                       362                         0
-                       319                         0
-                        15                         3
-                        35                         3
-                        43                         3
-                        47                         3
-                        50                         3
-                       115                         2
+rideId        durationMin
+ 52693                 13
+ 46868                 24
+ 53226                 12
+ 53629                 11
+ 55651                  7
+ 43220                 31
+ 53082                 12
+ 54716                  9
+ 55125                  9
+ 57211                  4
+ 44795                 28
+ 53563                 12
 ```
 
 <details>
