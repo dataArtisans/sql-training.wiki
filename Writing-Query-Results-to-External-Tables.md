@@ -2,7 +2,7 @@ Flink SQL and the SQL CLI client support the `INSERT INTO` clause to write the r
 
 # Writing an Append-only Table to Kafka
 
-Specify a query that computes every 10 minutes the number of passengers that started a taxi ride within the last 10 minutes and write the result of the query to the `TenMinPsgCnts_sink` table.
+Specify a query that computes the number of rides that started within the last 10 minutes and write the result of the query to the `TenMinPsgCnts_sink` table.
 
 The `TenMinPsgCnts_sink` table is an append-only table stored in an Apache Kafka topic. Being an append-only table, `TenMinPsgCnts_sink` only accepts append-only results, i.e., streams that do not update previously emitted results.
 
@@ -47,7 +47,7 @@ INSERT INTO TenMinPsgCnts_sink
 SELECT 
   TUMBLE_START(rowTime, INTERVAL '10' MINUTE) AS cntStart, 
   TUMBLE_END(rowTime, INTERVAL '10' MINUTE) AS cntEnd,
-  SUM(psgCnt) AS cnt 
+  COUNT(*) AS cnt 
 FROM TaxiRides 
 GROUP BY TUMBLE(rowTime, INTERVAL '10' MINUTE);
 ```
