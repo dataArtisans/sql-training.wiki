@@ -75,12 +75,12 @@ Elasticsearch offers a REST API that can be accessed at [http://localhost:9200](
 **Note:** Elasticsearch automatically creates the `area-cnts` index when the first query writes to the `AreaCnts_sink` table, i.e., the index stats are not available before the first query is executed.
 
 * List all indicies: [http://localhost:9200/_cat/indices?v](http://localhost:9200/_cat/indices?v)
-* Show details of `area-cnts` index: [http://localhost:9200/area-cnts](http://localhost:9200/area-cnt)
-* Show statistics of `area-cnts` index: [http://localhost:9200/area-cnts/_stats](http://localhost:9200/area-cnt/_stats)
-* Return content of the `area-cnts` index: [http://localhost:9200/area-cnts/_search](http://localhost:9200/area-cnt/_search)
-* Show count for the Madison Square Garden area (AreaId `49791`): [http://localhost:9200/area-cnts/_search?q=areaId:49791](http://localhost:9200/area-cnt/_search?q=areaId:49791)
+* Show details of `area-cnts` index: [http://localhost:9200/area-cnts](http://localhost:9200/area-cnts)
+* Show statistics of `area-cnts` index: [http://localhost:9200/area-cnts/_stats](http://localhost:9200/area-cnts/_stats)
+* Return content of the `area-cnts` index: [http://localhost:9200/area-cnts/_search](http://localhost:9200/area-cnts/_search)
+* Show count for the Madison Square Garden area (AreaId `49791`): [http://localhost:9200/area-cnts/_search?q=areaId:49791](http://localhost:9200/area-cnts/_search?q=areaId:49791)
 
-While a query is running, you should see that the document counters (`_all.primaries.docs.count` and `_all.primaries.docs.deleted`, see below) are growing when refreshing the stats of the `area-cnts` index ([http://localhost:9200/area-cnts/_stats](http://localhost:9200/area-cnt/_stats)).
+While a query is running, you should see that the document counters (`_all.primaries.docs.count` and `_all.primaries.docs.deleted`, see below) are growing when refreshing the stats of the `area-cnts` index ([http://localhost:9200/area-cnts/_stats](http://localhost:9200/area-cnts/_stats)).
 
 ```
 {
